@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8"><title>Tanmay's holiday calendar</title>
+<meta name="claude:search" content="A colourful kids' holiday calendar for Tanmay, 24 December to 14 January, in English and Marathi. Pick a date to see something new to learn, play, rest and the daily routine, tap activities to earn stars, and edit any of them. Original caped animals and a flying sun hero animate over green hills. Also: holiday planner, routine chart, star chart.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#54c6f5,#221a5e);--sky2:light-dark(#c9f1ff,#5a3f9e);--bg:light-dark(#ffd23f,#2b1d66);--ink:light-dark(#2a1758,#fff6dc);--card:light-dark(#fff,#40308a);--far:light-dark(#8fdc8a,#2f6b75);--near:light-dark(#3fb765,#1d5560);--hot:#ff5a4e;--btn:light-dark(#2a1758,#ffd23f);--btnink:light-dark(#fff,#2a1758)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2","Noto Sans Devanagari",sans-serif;overflow-x:clip}
+header{position:relative;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden;text-align:center;padding:22px 16px 0}
+h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.15;font-weight:800}
+header p{margin:2px 0 0;min-height:1.5em;font-weight:700}
+#scene{display:block;width:100%;max-width:1000px;margin:auto;overflow:visible}
+.pal{cursor:pointer;outline-offset:4px}.pal .in{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+.pal:nth-of-type(even) .in{animation-delay:-1.1s}.pal.jump .in{animation:jump .7s}
+.cape{transform-box:fill-box;transform-origin:50% 0;animation:flap 1.6s ease-in-out infinite alternate}
+#hero{animation:fly 14s ease-in-out infinite}.cloud{animation:drift 18s ease-in-out infinite alternate}
+@keyframes bob{50%{transform:scale(1.03,.96)}}@keyframes jump{40%{transform:translateY(-46px) rotate(-8deg)}}
+@keyframes flap{from{transform:skewX(-6deg)}to{transform:skewX(8deg)}}@keyframes drift{to{transform:translateX(60px)}}
+@keyframes fly{0%,100%{transform:translate(60px,30px) rotate(-6deg)}50%{transform:translate(620px,5px) rotate(5deg)}}
+main{max-width:1000px;margin:auto;padding:18px 16px 48px}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:16px;cursor:pointer;font-weight:700}
+:focus-visible{outline:4px solid var(--hot);outline-offset:2px}
+#wd,#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#wd{text-align:center;font-weight:700;font-size:15px;margin:14px 0 4px}
+#days button{background:var(--card);padding:6px 4px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;line-height:1.15;border-radius:18px}#days b{font-size:20px}#days svg{width:min(44px,90%)}#days span{font-size:13px;font-weight:500;margin-top:3px}
+#days .full{background:#ffc400;color:#2a1758}#days .tod{outline:4px solid var(--btn)}#days [aria-pressed=true]{background:var(--hot);color:#2a0b08;transform:translateY(-4px)}
+#lang{position:absolute;right:12px;top:10px;z-index:2;background:var(--btn);color:var(--btnink);padding:2px 14px}
+.tag{display:inline-block;background:var(--bg);border-radius:9px;padding:1px 9px;font-size:14px;font-weight:700}
+@media(max-width:600px){#days span{display:none}#days button{min-height:74px}}@media(max-width:960px){header{padding-top:58px}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px}
+h2{margin:0;font-size:27px;line-height:1.2}#stars{font-weight:700}
+.act{background:var(--btn);color:var(--btnink);padding:4px 18px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+#list>li>button,.ed{display:flex;align-items:center;gap:12px;width:100%;min-height:92px;padding:10px 14px;background:var(--card);border-radius:24px;text-align:start}
+#list>li>button:active{transform:scale(.97)}
+#list svg{width:64px;flex:none}#list .t{flex:1;font-size:19px;line-height:1.2}#list small{display:block;font-size:15px;font-weight:500}
+#list svg.st{width:36px;fill:none;stroke:currentColor;stroke-width:5}.done svg.st{fill:#ffc400;stroke:#b86b00;animation:pop .5s}
+.now>button{outline:5px solid var(--hot)}
+@keyframes pop{50%{transform:scale(1.6) rotate(70deg)}}
+.ed{flex-wrap:wrap}.ed input{background:var(--bg);border:0;border-radius:12px;padding:8px;min-height:44px;font-size:16px}.ed input[type=time]{width:125px}.ed input[type=text]{flex:1 1 100%}.ed button{background:var(--hot);color:#2a0b08;padding:0 14px;margin-left:auto}
+.note{font-size:15px;margin:20px 0 0}
+.bit{position:fixed;top:-30px;width:14px;height:20px;border-radius:4px;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,.pal .in{animation:none!important}#hero{transform:translate(330px,20px)}.bit{display:none}}
+</style></head><body>
+<header><button id="lang"></button><h1 id="ttl">Tanmay's holiday calendar</h1><p id="say" aria-live="polite"></p>
+<svg id="scene" viewBox="0 0 1000 400" aria-label="A flying sun hero and animals in capes"></svg></header>
+<main><div class="bar" style="margin:0"><h2 id="cal"></h2><b id="total"></b></div><div id="wd" aria-hidden="true"></div><div id="days" role="group"></div>
+<div class="bar"><div><h2 id="dayname"></h2><span id="stars"></span></div><button class="act" id="edit"></button></div>
+<ul id="list"></ul><button class="act" id="add" hidden style="margin-top:14px"></button>
+<p class="note" id="note"></p></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eyes=(y=50)=>`<g fill="#24143f"><circle cx="36" cy="${y}" r="6"/><circle cx="64" cy="${y}" r="6"/></g><g fill="#fff"><circle cx="38" cy="${y-2}" r="2"/><circle cx="66" cy="${y-2}" r="2"/></g>`;
+const smile='<path d="M41 71q9 9 18 0" fill="none" stroke="#24143f" stroke-width="3.5" stroke-linecap="round"/>';
+const H={
+tiger:`<g fill="#ff9a2e"><circle cx="20" cy="22" r="14"/><circle cx="80" cy="22" r="14"/><circle cx="50" cy="53" r="41"/></g><g fill="#ffd9b0"><circle cx="20" cy="22" r="7"/><circle cx="80" cy="22" r="7"/><ellipse cx="50" cy="70" rx="22" ry="17"/></g><path d="M50 14v17M37 17l4 12M63 17l-4 12M10 48l13 3M10 61l13-1M90 48l-13 3M90 61l-13-1" stroke="#4b2414" stroke-width="5" stroke-linecap="round"/>${eyes()}<path d="M43 60h14l-7 8z" fill="#4b2414"/>${smile}`,
+elephant:`<g fill="#7d9bf0"><ellipse cx="16" cy="48" rx="17" ry="27"/><ellipse cx="84" cy="48" rx="17" ry="27"/></g><g fill="#ffb3cf"><ellipse cx="15" cy="49" rx="9" ry="17"/><ellipse cx="85" cy="49" rx="9" ry="17"/></g><circle cx="50" cy="44" r="33" fill="#9bb4ff"/><path d="M50 52v26q0 12 13 9" fill="none" stroke="#7d9bf0" stroke-width="16" stroke-linecap="round"/>${eyes(42)}<g fill="#ffb3cf"><circle cx="27" cy="55" r="5"/><circle cx="73" cy="55" r="5"/></g>`,
+parrot:`<path d="M50 16Q38-2 52 2q14 2 6 16z" fill="#ff5a4e"/><circle cx="50" cy="52" r="40" fill="#2fc46b"/><g fill="#fff"><circle cx="36" cy="48" r="14"/><circle cx="64" cy="48" r="14"/></g>${eyes(48)}<path d="M38 60q12-9 24 0q-2 18-12 24q-10-6-12-24z" fill="#ff7a2e"/>`,
+rabbit:`<g fill="#fff"><ellipse cx="34" cy="20" rx="10" ry="25"/><ellipse cx="66" cy="20" rx="10" ry="25"/></g><g fill="#ff9cc5"><ellipse cx="34" cy="21" rx="5" ry="17"/><ellipse cx="66" cy="21" rx="5" ry="17"/></g><circle cx="50" cy="62" r="35" fill="#fff" stroke="#e8d9f5" stroke-width="2"/>${eyes(57)}<path d="M45 66h10l-5 6z" fill="#ff6fa8"/><path d="M42 76q8 7 16 0" fill="none" stroke="#24143f" stroke-width="3.5" stroke-linecap="round"/><g fill="#ffc4dc"><circle cx="25" cy="70" r="6"/><circle cx="75" cy="70" r="6"/></g>`,
+panda:`<g fill="#2b2340"><circle cx="19" cy="21" r="15"/><circle cx="81" cy="21" r="15"/></g><circle cx="50" cy="54" r="41" fill="#fff"/><g fill="#2b2340"><ellipse cx="34" cy="50" rx="12" ry="15"/><ellipse cx="66" cy="50" rx="12" ry="15"/></g><g fill="#fff"><circle cx="37" cy="48" r="5"/><circle cx="63" cy="48" r="5"/></g><ellipse cx="50" cy="64" rx="7" ry="5" fill="#2b2340"/>${smile}`};
+const P=[['tiger','#ff9a2e','#7a3df0',['वाघोबा: सुट्टी आहे! चल, धमाल करू!','Vaghoba: It is holiday time! Let us have a roaring good day!']],['elephant','#9bb4ff','#ff5a4e',['गजू: पाणी प्यायलास का?','Gaju: Did you drink some water?']],['parrot','#2fc46b','#ffb800',['मिठू: शाब्बास तन्मय! शाब्बास तन्मय!','Mithu: Well done Tanmay! Well done Tanmay!']],['rabbit','#fff','#18a7b5',['ससुल्या: टुणटुण! आज काय नवीन शिकायचं?','Sasulya: Hop hop! What shall we learn today?']],['panda','#fff','#ff4f93',['पांडू: थोडा आराम पण हवाच!','Pandu: Resting is important too!']]];
+const pal=([k,c,cape],i)=>`<g class="pal" tabindex="0" role="button" aria-label="${P[i][3][1].split(':')[0]}" data-i="${i}" transform="translate(${45+i*185} ${[195,170,200,180,195][i]})"><g class="in"><path class="cape" d="M50 88L4 180q46 14 122 0L96 88z" fill="${cape}"/><ellipse cx="47" cy="176" rx="15" ry="9" fill="${c}"/><ellipse cx="83" cy="176" rx="15" ry="9" fill="${c}"/><ellipse cx="65" cy="135" rx="33" ry="42" fill="${c}"/><ellipse cx="65" cy="143" rx="21" ry="27" fill="#fff3d6"/><path d="M65 126l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${cape}"/><g transform="translate(5 -8) scale(1.2)">${H[k]}</g></g></g>`;
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="cloud" d="M20 50a20 20 0 0 1 8-38a30 30 0 0 1 55-2a21 21 0 0 1 12 40z" fill="#fff" opacity=".85"/></g>`;
+$('scene').innerHTML=cloud(40,60,1.2)+cloud(760,20,1.5)+cloud(430,90,.9)+`<path d="M-900 290Q-300 200 150 260T700 220T1900 270V420H-900z" fill="var(--far)"/><path d="M-900 350Q100 290 500 335T1900 320V420H-900z" fill="var(--near)"/>
+<g id="hero"><path d="M118 62Q50 20-8 48q26 10 14 24q26 0 22 18q50 8 92 2z" fill="#ff7a2e"/><path d="M110 78Q70 88 30 116" stroke="#12a5a0" stroke-width="22" stroke-linecap="round"/><path d="M42 107l-20 15" stroke="#7a3df0" stroke-width="24" stroke-linecap="round"/><ellipse cx="128" cy="78" rx="36" ry="24" fill="#16c2b8"/><circle cx="128" cy="80" r="12" fill="#ffd23f"/><path d="M150 82L212 60" stroke="#16c2b8" stroke-width="15" stroke-linecap="round"/><circle cx="216" cy="58" r="12" fill="#7a3df0"/><circle cx="164" cy="42" r="31" fill="#b9733f"/><path d="M132 42q-6-40 34-38q30 0 30 30q-14-14-28-8q-20 0-36 16z" fill="#33204f"/><path d="M146 36h50v10q-8 10-20 3q-16 9-30-3z" fill="#7a3df0"/><g fill="#fff"><circle cx="163" cy="42" r="5"/><circle cx="184" cy="42" r="5"/></g><path d="M162 58q10 9 20-1" fill="none" stroke="#33204f" stroke-width="4" stroke-linecap="round"/></g>`+P.map(pal).join('');
+const K=Object.keys(H);
+const T={ttl:['तन्मयचं सुट्टीचं कॅलेंडर',"Tanmay's holiday calendar"],hi:['हाय तन्मय! आम्हाला टॅप करून बघ!','Hi Tanmay! Tap us and see what happens!'],cal:['२४ डिसेंबर ते १४ जानेवारी','24 December to 14 January'],edit:['बदल करा','Change it'],ok:['झालं, सेव्ह करा','Done, save'],add:['या दिवसात नवीन जोडा','Add to this day'],del:['काढा','Remove'],now:['आत्ता','now'],today:['आज','today'],rout:['रोजचं','Every day'],learn:['नवीन शिकूया','Learn something new'],fresh:['नवीन गोष्ट','New activity'],one:['मस्त! एक स्टार मिळाला!','Great! You got a star!'],all:['वा तन्मय! या दिवसाचे सगळे स्टार तुझे!','Wow Tanmay! You got every star for this day!'],note:['६:३० ला उठायची वेळ तन्मयने सांगितली आहे. बाकीच्या वेळा, लंचपासून झोपेपर्यंतचं रुटीन आणि ॲक्टिव्हिटीज सध्या sample आहेत. “बदल करा” दाबून change कर. “रोजचं” बदललं की सगळ्या दिवसांत बदलतं. बदल आणि स्टार याच डिव्हाइसवर सेव्ह होतात.','Tanmay told us the 6:30 wake-up. The other times, the routine from lunch to bedtime and the activities are samples for now. Press “Change it” to make them yours. Changing an “Every day” activity changes it on all days. Changes and stars are saved on this device only.']};
+const W=[['सोम','मंगळ','बुध','गुरु','शुक्र','शनि','रवि'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun']];
+const F=[['सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'],['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']];
+const N=22,date=i=>new Date(2026,11,24+i),wd=i=>(date(i).getDay()+6)%7;
+const learn=[['ख्रिसमस कार्ड बनव','Make a Christmas card'],['कागदाचा तारा बनव','Make a paper star'],['सोपी जादू शिक','Learn a magic trick'],['कागदाचं विमान बनव','Fold a paper plane'],['आकाशातले तारे बघ','Look at the stars'],['लिंबू सरबत बनव','Make lemonade'],['रेनबो पेंट कर','Paint a rainbow'],['या वर्षाची मेमरी लिही','Write a year memory'],['नवीन वर्षाचं चित्र','Draw your new year'],['बी पेरून बघ','Plant a seed'],['नवीन पझल सोडव','Solve a new puzzle'],['प्राण्याची माहिती शोध','Find an animal fact'],['पाण्यावर काय तरंगतं?','Test what floats'],['नवीन गाणं शिक','Learn a new song'],['५ नवीन शब्द शिक','Learn 5 new words'],['शॅडो ॲनिमल्स बनव','Make shadow animals'],['सँडविच बनवायला शिक','Learn to make a sandwich'],['स्वतःचा सुपरहिरो काढ','Invent a superhero'],['जगाचा नकाशा बघ','Explore a world map'],['छोटी कॉमिक बनव','Make a mini comic'],['कागदाचा पतंग बनव','Make a paper kite'],['शाळेची बॅग भर','Pack your school bag']];
+const play=[['सायकल चालव','Ride your bicycle'],['मित्रांसोबत खेळ','Play with friends'],['बॉल खेळ','Play a ball game'],['बागेत जा','Go to the park'],['ट्रेझर हंट खेळ','Go on a treasure hunt'],['गाणी लावून नाच','Have a dance party'],['फॅमिली बोर्ड गेम','Play a family board game']];
+const calm=[['पुस्तक वाचत लोळ','Read a cosy book'],['चित्र रंगव','Do some colouring'],['काहीच करू नकोस, आराम!','Do nothing and relax'],['ब्लॉक्स खेळ','Build with blocks'],['फॅमिली मूव्ही टाइम','Family film time'],['आवडती गाणी ऐक','Listen to music'],['आजी-आजोबांशी गप्पा','Chat with grandparents']];
+const fresh=()=>({lang:1,done:{},routine:[['06:30','उठायचं! Good morning!','Wake up! Good morning!'],['06:40','ब्रश करायचा','Brush teeth'],['07:00','थोडा ब्रेकफास्ट','A little breakfast'],['07:30','ट्रेकिंगला जायचं','Go trekking'],['13:00','लंच','Lunch'],['20:00','डिनर','Dinner'],['21:30','स्टोरी आणि झोप','Story time and sleep']].map(([t,m,e],i)=>({id:'r'+i,t,n:[m,e],k:K[i%5]})),days:learn.map((l,i)=>[{id:'l'+i,t:'11:00',n:l,k:K[i%5],l:1},{id:'c'+i,t:'15:00',n:calm[i%7],k:K[(i+4)%5]},{id:'p'+i,t:'17:00',n:play[i%7],k:K[(i+1)%5]}])});
+let S=fresh();try{const x=JSON.parse(localStorage.getItem('tt2'));if(x&&x.days&&x.routine)S=x}catch{}
+const save=()=>{try{localStorage.setItem('tt2',JSON.stringify(S))}catch{}};
+const L=k=>T[k][S.lang],nm=n=>Array.isArray(n)?n[S.lang]:n;
+const today=()=>{const d=new Date();return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-date(0))/864e5)};
+let day=Math.max(0,Math.min(N-1,today())),ed=false,msg=()=>L('hi');
+const items=d=>[...S.routine,...S.days[d]],find=id=>items(day).find(x=>x.id===id);
+const num=n=>S.lang?String(n):String(n).replace(/\d/g,c=>'०१२३४५६७८९'[c]);
+const time=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number),c=num(h%12||12)+':'+num(String(m).padStart(2,'0'));return S.lang?c+(h<12?' am':' pm'):(h<4?'रात्री ':h<12?'सकाळी ':h<16?'दुपारी ':h<20?'संध्याकाळी ':'रात्री ')+c};
+const full=i=>num(date(i).getDate())+' '+(i<8?['डिसेंबर','December']:['जानेवारी','January'])[S.lang];
+const face=k=>`<svg viewBox="-4 -8 108 108" aria-hidden="true">${H[k]||H.tiger}</svg>`;
+const got=i=>items(i).filter(x=>(S.done[i]||[]).includes(x.id)).length;
+function draw(){
+ const A=items(day),done=S.done[day]||[],n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+ A.sort((a,b)=>a.t.localeCompare(b.t));const now=day===today()?A.filter(x=>x.t&&x.t<=hm).pop():null;
+ document.documentElement.lang=S.lang?'en':'mr';for(const k of['ttl','cal','note','add'])$(k).textContent=L(k);
+ $('say').textContent=msg();$('lang').textContent=S.lang?'मराठी':'English';$('edit').textContent=L(ed?'ok':'edit');$('add').hidden=!ed;
+ $('wd').innerHTML=W[S.lang].map(x=>`<div>${x}</div>`).join('');
+ $('days').innerHTML=S.days.map((d,i)=>{const s=d.find(x=>x.l)||d[0],f=items(i).length>0&&got(i)===items(i).length;return`<button data-d="${i}" ${i?'':`style="grid-column:${wd(0)+1}"`} class="${f?'full ':''}${i===today()?'tod':''}" aria-label="${F[S.lang][wd(i)]} ${full(i)}" aria-pressed="${i===day}"><b>${num(date(i).getDate())}</b>${face(s?s.k:K[i%5])}<span>${s?esc(nm(s.n)):''}</span></button>`}).join('');
+ $('total').textContent=S.lang?`${S.days.reduce((a,_,i)=>a+got(i),0)} stars so far`:`आतापर्यंत ${num(S.days.reduce((a,_,i)=>a+got(i),0))} स्टार`;
+ $('dayname').textContent=F[S.lang][wd(day)]+', '+full(day)+(day===today()?` (${L('today')})`:'');
+ $('stars').textContent=S.lang?`${got(day)} of ${A.length} stars`:`${num(A.length)} पैकी ${num(got(day))} स्टार`;
+ $('list').innerHTML=A.map(x=>{const id=esc(x.id),tag=S.routine.includes(x)?(ed?`<i class="tag">${L('rout')}</i>`:''):x.l?`<i class="tag">${L('learn')}</i>`:'';return ed?`<li class="ed">${face(x.k)}<input type="time" id="t-${id}" data-f="t" data-i="${id}" value="${esc(x.t)}" aria-label="${S.lang?'Time':'वेळ'}">${tag}<button data-x="${id}">${L('del')}</button><input type="text" id="n-${id}" data-f="n" data-i="${id}" value="${esc(nm(x.n))}" maxlength="60" aria-label="${S.lang?'Activity':'काम'}"></li>`:`<li class="${done.includes(x.id)?'done ':''}${x===now?'now':''}"><button data-id="${id}" aria-pressed="${done.includes(x.id)}">${face(x.k)}<span class="t"><small>${time(x.t)}${x===now?', '+L('now'):''}</small>${esc(nm(x.n))} ${tag}</span><svg class="st" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5l8 16 18 3-13 12 3 18-16-9-16 9 3-18L4 24l18-3z"/></svg></button></li>`}).join('');
+}
+const party=()=>{for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}%;background:${['#ff5a4e','#7a3df0','#16c2b8','#ff4f93','#fff'][i%5]};animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),3800)}};
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){day=+b.dataset.d;draw();$('days').children[day].focus({preventScroll:true})}};
+$('edit').onclick=()=>{ed=!ed;save();draw()};
+$('lang').onclick=()=>{S.lang=S.lang?0:1;save();draw()};
+$('add').onclick=()=>{const id='n'+Date.now();S.days[day].push({id,t:'18:00',n:L('fresh'),k:K[S.days[day].length%5]});save();draw();$('n-'+id).select()};
+$('list').oninput=e=>{const{f,i}=e.target.dataset;if(f){find(i)[f]=e.target.value;save()}};
+$('list').onclick=e=>{const x=e.target.closest('[data-x]'),b=e.target.closest('[data-id]');
+ if(x){const o=find(x.dataset.x),a=S.routine.includes(o)?S.routine:S.days[day];a.splice(a.indexOf(o),1);save();draw()}
+ if(b){const id=b.dataset.id,a=S.done[day]||=[],j=a.indexOf(id);j<0?a.push(id):a.splice(j,1);save();
+  const all=got(day)===items(day).length;if(j<0)msg=()=>L(all?'all':'one');draw();[...$('list').querySelectorAll('[data-id]')].find(q=>q.dataset.id===id)?.focus();if(j<0&&all)party()}};
+const hop=e=>{const g=e.target.closest('.pal');if(!g)return;msg=()=>P[g.dataset.i][3][S.lang];$('say').textContent=msg();g.classList.remove('jump');g.getBoundingClientRect();g.classList.add('jump');setTimeout(()=>g.classList.remove('jump'),750)};
+$('scene').onclick=hop;$('scene').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop(e)}};
+draw();setInterval(()=>{if(!ed&&!$('list').contains(document.activeElement))draw()},60000);
+}</script></body></html>
